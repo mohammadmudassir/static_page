@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Will you be my Valentine? 💕</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #1a0a0a 0%, #2d1515 30%, #1a0a0a 100%);
+      font-family: 'Cormorant Garamond', serif;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    .hearts-bg {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .heart {
+      position: absolute;
+      font-size: 20px;
+      opacity: 0.15;
+      animation: float 8s ease-in-out infinite;
+    }
+
+    .heart:nth-child(1) { left: 10%; top: 20%; animation-delay: 0s; }
+    .heart:nth-child(2) { left: 80%; top: 30%; animation-delay: 1s; }
+    .heart:nth-child(3) { left: 50%; top: 60%; animation-delay: 2s; }
+    .heart:nth-child(4) { left: 20%; top: 70%; animation-delay: 3s; }
+    .heart:nth-child(5) { left: 70%; top: 80%; animation-delay: 4s; }
+    .heart:nth-child(6) { left: 40%; top: 15%; animation-delay: 5s; }
+    .heart:nth-child(7) { left: 90%; top: 50%; animation-delay: 6s; }
+    .heart:nth-child(8) { left: 5%; top: 50%; animation-delay: 7s; }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0) scale(1); }
+      50% { transform: translateY(-20px) scale(1.1); }
+    }
+
+    .container {
+      text-align: center;
+      padding: 2rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-image {
+      width: 100%;
+      max-width: 320px;
+      height: auto;
+      border-radius: 16px;
+      margin-bottom: 1.5rem;
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.4);
+      object-fit: cover;
+    }
+
+    h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 5vw, 3.5rem);
+      color: #f8e0e6;
+      margin-bottom: 2rem;
+      font-weight: 600;
+      text-shadow: 0 0 30px rgba(255, 105, 135, 0.3);
+      letter-spacing: 0.02em;
+    }
+
+    .question {
+      font-size: clamp(1.5rem, 4vw, 2.2rem);
+      color: #e8b4bc;
+      margin-bottom: 2.5rem;
+      font-style: italic;
+    }
+
+    .buttons {
+      display: flex;
+      gap: 1.5rem;
+      justify-content: center;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      padding: 1rem 2.5rem;
+      font-size: 1.4rem;
+      font-family: 'Playfair Display', serif;
+      border: none;
+      border-radius: 50px;
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+      position: relative;
+      z-index: 10;
+    }
+
+    .btn-yes {
+      background: linear-gradient(135deg, #c94b6b, #e85a7a);
+      color: white;
+      box-shadow: 0 4px 20px rgba(201, 75, 107, 0.5);
+    }
+
+    .btn-yes:hover {
+      transform: scale(1.08);
+      box-shadow: 0 6px 30px rgba(201, 75, 107, 0.6);
+    }
+
+    .btn-no {
+      background: linear-gradient(135deg, #4a4a4a, #2d2d2d);
+      color: #ccc;
+    }
+
+    .popup-overlay {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.7);
+      z-index: 1000;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      animation: fadeIn 0.4s ease;
+    }
+
+    .popup-overlay.show {
+      display: flex;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .popup {
+      background: linear-gradient(145deg, #2d1515, #1a0a0a);
+      border: 2px solid rgba(232, 180, 188, 0.4);
+      border-radius: 24px;
+      padding: 3rem;
+      max-width: 420px;
+      text-align: center;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5), 0 0 40px rgba(201, 75, 107, 0.2);
+      animation: popIn 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    @keyframes popIn {
+      from {
+        transform: scale(0.8);
+        opacity: 0;
+      }
+      to {
+        transform: scale(1);
+        opacity: 1;
+      }
+    }
+
+    .popup h2 {
+      font-family: 'Playfair Display', serif;
+      color: #f8e0e6;
+      font-size: 2rem;
+      margin-bottom: 1rem;
+    }
+
+    .popup .hearts {
+      font-size: 2.5rem;
+      margin: 1rem 0;
+      letter-spacing: 0.5rem;
+    }
+
+    .popup p {
+      color: #e8b4bc;
+      font-size: 1.25rem;
+      line-height: 1.7;
+      margin-bottom: 0.5rem;
+    }
+
+    .popup .signature {
+      margin-top: 1.5rem;
+      font-style: italic;
+      color: #c94b6b;
+      font-size: 1.1rem;
+    }
+
+    @media (max-width: 480px) {
+      .container {
+        padding: 1.25rem;
+      }
+      .hero-image {
+        max-width: 100%;
+      }
+      .popup {
+        padding: 2rem 1.5rem;
+        margin: 0 0.5rem;
+      }
+      .popup h2 {
+        font-size: 1.5rem;
+      }
+      .popup p {
+        font-size: 1.05rem;
+      }
+      .btn {
+        padding: 0.9rem 2rem;
+        font-size: 1.2rem;
+        min-height: 44px;
+      }
+      .buttons {
+        gap: 1rem;
+      }
+    }
+
+  </style>
+</head>
+<body>
+  <div class="hearts-bg">
+    <span class="heart">❤</span>
+    <span class="heart">💕</span>
+    <span class="heart">❤</span>
+    <span class="heart">💕</span>
+    <span class="heart">❤</span>
+    <span class="heart">💕</span>
+    <span class="heart">❤</span>
+    <span class="heart">💕</span>
+  </div>
+
+  <div class="container">
+    <img class="hero-image" src="hero.png" alt="Valentine">
+    <h1>To my forever love 💕</h1>
+    <p class="question">Will you be my Valentine?</p>
+    <div class="buttons">
+      <button class="btn btn-yes" id="btnYes">Yes!</button>
+      <button class="btn btn-no" id="btnNo">No</button>
+    </div>
+  </div>
+
+  <div class="popup-overlay" id="popup">
+    <div class="popup popup-congrats">
+      <h2>Congratulations Manno! 🎉</h2>
+      <div class="hearts">❤️ 💕 ❤️ 💕 ❤️</div>
+      <p>You just made me the happiest person in the world.</p>
+      <p>I can't wait to spend every Valentine's Day with you, and every ordinary day too. You're my forever.</p>
+      <p class="signature">— With all my love, forever yours</p>
+    </div>
+  </div>
+
+  <div class="popup-overlay" id="popupNo">
+    <div class="popup popup-no">
+      <h2>Nope! 😊</h2>
+      <p>Clicking "No" is not allowed. You have to say Yes!</p>
+    </div>
+  </div>
+
+  <script>
+    const btnNo = document.getElementById('btnNo');
+    const btnYes = document.getElementById('btnYes');
+    const popup = document.getElementById('popup');
+    const popupNo = document.getElementById('popupNo');
+
+    btnNo.addEventListener('click', function(e) {
+      e.preventDefault();
+      popupNo.classList.add('show');
+    });
+
+    btnYes.addEventListener('click', function() {
+      popup.classList.add('show');
+    });
+
+    popup.addEventListener('click', function(e) {
+      if (e.target === popup) {
+        popup.classList.remove('show');
+      }
+    });
+
+    popupNo.addEventListener('click', function(e) {
+      if (e.target === popupNo) {
+        popupNo.classList.remove('show');
+      }
+    });
+  </script>
+</body>
+</html>
